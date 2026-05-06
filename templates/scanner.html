@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>QR Scanner</title>
+</head>
+<body>
+
+<h2>QR Scanner</h2>
+
+<video id="video" width="300" style="border:1px solid black"></video>
+<p id="status">Starting camera...</p>
+
+<script src="https://unpkg.com/@zxing/library@latest"></script>
+
+<script>
+const codeReader = new ZXing.BrowserQRCodeReader();
+const videoElement = document.getElementById('video');
+const status = document.getElementById('status');
+
+let scanning = true;
+
+async function startScanner() {
+    try {
+        const devices = await codeReader.getVideoInputDevices();
+        const deviceId = devices[0].deviceId;
+
+        status.innerText = "Camera ready. Point to QR...";
+
+        codeReader.decodeFromVideoDevice(deviceId, videoElement, (result, err) => {
+
+            if (result && scanning) {
+                scanning = false;
+
+                let student_id = result.text.trim();
+
+                status.innerText = "Detected: " + student_id;
+
+                fetch("/qr_attendance?student_id=" + student_id)
+                .then(() => {
+                    status.innerText = "✅ Attendance Saved!";
+
+                    setTimeout(() => {
+                        scanning = true;
+                        status.innerText = "Ready to scan...";
+                    }, 3000);
+                });
+            }
+
+            // ignore "not found" errors (normal habang nag sscan)
+        });
+
+    } catch (error) {
+        console.log(error);
+        status.innerText = "Camera Error / Permission Denied";
+    }
+}
+
+startScanner();
+</script>
+
+</body>
+</html>

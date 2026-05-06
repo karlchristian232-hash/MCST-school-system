@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bell System</title>
+</head>
+<body>
+
+<h2>Bell Schedule</h2>
+
+<a href="/dashboard">Back</a>
+
+<h3>Add Time</h3>
+<form method="POST">
+    <input type="time" name="time" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>Schedules</h3>
+<ul>
+    {% for s in schedules %}
+        <li>{{ s[1] }}</li>
+    {% endfor %}
+</ul>
+
+</body>
+</html>

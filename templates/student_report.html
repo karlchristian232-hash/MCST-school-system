@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Report</title>
+</head>
+<body>
+
+<h2>📊 Student Report</h2>
+
+<a href="/students">Back</a>
+
+<h3>{{ student[1] }} - {{ student[2] }}</h3>
+
+<table border="1">
+<tr>
+    <th>Date</th>
+    <th>Time In</th>
+    <th>Time Out</th>
+</tr>
+
+{% for log in logs %}
+<tr>
+    <td>{{ log[0] }}</td>
+    <td>{{ log[1] }}</td>
+    <td>{{ log[2] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

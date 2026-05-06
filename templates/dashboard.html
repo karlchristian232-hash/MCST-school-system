@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <!-- MOBILE VIEW -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <link rel="manifest" href="/static/manifest.json">
+
+    <meta name="theme-color" content="#333333">
+
+    <script>
+    if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('/static/sw.js')
+    .then(function(reg) {
+        console.log("Service Worker Registered");
+    })
+    .catch(function(err) {
+        console.log("SW Error:", err);
+    });
+    }
+</script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 10px;
+            background: #f2f2f2;
+        }
+
+        h2, h3 {
+            text-align: center;
+        }
+
+        /* NAV LINKS */
+        .nav {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .nav a {
+            display: inline-block;
+            margin: 5px;
+            padding: 8px 12px;
+            background: #333;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+
+        .nav a:hover {
+            background: #555;
+        }
+
+        /* CARDS */
+        .card {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        /* TABLE */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: center;
+        }
+
+        th {
+            background: #333;
+            color: white;
+        }
+
+        /* MOBILE */
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+
+            .nav a {
+                display: block;
+                width: 100%;
+            }
+
+            table {
+                display: block;
+                overflow-x: auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<h2>Welcome {{ user }}</h2>
+
+<!-- NAVIGATION -->
+<div class="nav">
+    <a href="/students">Students</a>
+    <a href="/attendance">Attendance</a>
+    <a href="/bell">Bell System</a>
+    <a href="/scanner">QR Scanner</a>
+    <a href="/logout">Logout</a>
+</div>
+
+<!-- STATS CARDS -->
+<div class="card">
+    <h3>Total Students</h3>
+    <h2>{{ total_students }}</h2>
+</div>
+
+<div class="card">
+    <h3>Present Today</h3>
+    <h2>{{ present }}</h2>
+</div>
+
+<div class="card">
+    <h3>Absent Today</h3>
+    <h2>{{ absent }}</h2>
+</div>
+
+<!-- GRAPH -->
+<div class="card">
+    <h3>📊 Attendance Graph</h3>
+    <canvas id="attendanceChart"></canvas>
+</div>
+
+<script>
+const ctx = document.getElementById('attendanceChart');
+
+new Chart(ctx, {
+    type: 'pie',
+    data: {
+        labels: ['Present', 'Absent'],
+        datasets: [{
+            data: [{{ present }}, {{ absent }}],
+            backgroundColor: ['#4CAF50', '#F44336']
+        }]
+    }
+});
+</script>
+
+<!-- RECENT LOGS -->
+<div class="card">
+    <h3>📌 Recent Attendance</h3>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Date</th>
+            <th>Time In</th>
+            <th>Time Out</th>
+        </tr>
+
+        {% for log in logs %}
+        <tr>
+            <td>{{ log[0] }}</td>
+            <td>{{ log[1] }}</td>
+            <td>{{ log[2] }}</td>
+            <td>{{ log[3] }}</td>
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+<button id="installBtn">Install App</button>
+
+<script>
+let deferredPrompt;
+
+window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+
+    document.getElementById("installBtn").style.display = "block";
+});
+
+document.getElementById("installBtn").addEventListener("click", () => {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choice) => {
+        deferredPrompt = null;
+    });
+});
+</script>
+
+</body>
+</html>

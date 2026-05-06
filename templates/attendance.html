@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance</title>
+</head>
+<body>
+
+<h2>Attendance System</h2>
+
+<a href="/dashboard">Back</a>
+
+<h3>Record Attendance</h3>
+<form method="POST">
+    <select name="student_id">
+        {% for s in students %}
+        <option value="{{ s[0] }}">{{ s[1] }}</option>
+        {% endfor %}
+    </select>
+
+    <button name="action" value="in">Time In</button>
+    <button name="action" value="out">Time Out</button>
+</form>
+
+<hr>
+
+<h3>Logs</h3>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Date</th>
+    <th>Time In</th>
+    <th>Time Out</th>
+</tr>
+
+{% for log in logs %}
+<tr>
+    <td>{{ log[0] }}</td>
+    <td>{{ log[1] }}</td>
+    <td>{{ log[2] }}</td>
+    <td>{{ log[3] }}</td>
+    <td>{{ log[4] }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

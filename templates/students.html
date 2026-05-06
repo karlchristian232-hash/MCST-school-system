@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Students</title>
+</head>
+<body>
+
+<h2>Student Management</h2>
+
+<a href="/dashboard">Back</a>
+
+<h3>Add Student</h3>
+<form method="POST">
+    <input type="text" name="name" placeholder="Name" required>
+    <input type="text" name="section" placeholder="Section" required>
+    <button type="submit">Add</button>
+</form>
+
+<hr>
+
+<h3>Student List</h3>
+<table border="1">
+<tr>
+    <th>ID</th>
+    <th>Name</th>
+    <th>Section</th>
+    <th>Report</th>
+</tr>
+
+{% for s in students %}
+<tr>
+    <td>{{ s[0] }}</td>
+    <td>{{ s[1] }}</td>
+    <td>{{ s[2] }}</td>
+    <td>
+    <a href="/student_report/{{ s[0] }}">View</a>
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>
